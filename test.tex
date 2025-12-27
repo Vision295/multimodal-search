@@ -1,0 +1,307 @@
+% !TEX root = report.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ULTIMATE LaTeX REPORT TEMPLATE — FULL FEATURE SHOWCASE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[12pt,a4paper]{report}
+
+%-----------------------------------
+% BASIC PACKAGES
+%-----------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{setspace}
+\onehalfspacing
+
+%-----------------------------------
+% FONTS, COLORS, HYPERLINKS
+%-----------------------------------
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=cyan,
+    citecolor=magenta,
+    pdftitle={Ultimate LaTeX Demo},
+    pdfauthor={You}
+}
+
+%-----------------------------------
+% HEADERS & FOOTERS
+%-----------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%-----------------------------------
+% GRAPHICS & FIGURES
+%-----------------------------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{wrapfig}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes, calc}
+
+%-----------------------------------
+% TABLES
+%-----------------------------------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{siunitx}
+
+%-----------------------------------
+% MATH
+%-----------------------------------
+\usepackage{amsmath, amssymb, amsfonts, bm}
+\usepackage{mathtools}
+\numberwithin{equation}{chapter}
+
+%-----------------------------------
+% CODE & ALGORITHMS
+%-----------------------------------
+\usepackage{listings}
+\lstset{
+  language=Python,
+  backgroundcolor=\color{gray!10},
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray!70}\itshape,
+  stringstyle=\color{red!80!black},
+  numbers=left,
+  numberstyle=\tiny,
+  frame=single,
+  breaklines=true,
+  showstringspaces=false
+}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+%-----------------------------------
+% BOXES, NOTES, QUOTES
+%-----------------------------------
+\usepackage{tcolorbox}
+\tcbset{colback=blue!5!white,colframe=blue!50!black,arc=2mm,boxrule=0.8pt}
+
+%-----------------------------------
+% REFERENCES, BIBLIO, GLOSSARIES
+%-----------------------------------
+\usepackage{natbib}
+\usepackage[acronym]{glossaries}
+\makeglossaries
+\newacronym{AI}{AI}{Artificial Intelligence}
+\newglossaryentry{latex}{name=LaTeX,description={A typesetting system widely used for technical writing}}
+
+%-----------------------------------
+% OTHER GOODIES
+%-----------------------------------
+\usepackage{enumitem}
+\usepackage{csquotes}
+\usepackage{verbatim}
+\usepackage{pdfpages}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Ultimate LaTeX Report Demonstration}
+\author{Your Name}
+\date{\today}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\maketitle
+\pagenumbering{roman}
+\tableofcontents
+\listoffigures
+\listoftables
+\printglossary[type=\acronymtype]
+\printglossary
+\clearpage
+\pagenumbering{arabic}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Introduction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Welcome to the \gls{latex} demo report.  This document showcases nearly all
+capabilities available in the basic TeX Live distribution.
+We’ll use the \gls{AI} example for some math and data illustrations.
+
+\section{Mathematics}
+Inline math example: $E = mc^2$.  
+Display style:
+\begin{equation}
+\label{eq:gauss}
+\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}.
+\end{equation}
+We can reference it later as Eq.~\ref{eq:gauss}.
+
+A matrix:
+\[
+A = \begin{bmatrix}
+1 & 2 & 3 \\
+4 & 5 & 6
+\end{bmatrix},
+\quad
+\det(A^\top A) = ?
+\]
+
+\begin{tcolorbox}[title=Tip]
+Use \texttt{amsmath}, \texttt{amssymb}, and \texttt{bm} for professional math formatting.
+\end{tcolorbox}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Tables and Figures}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Tables}
+\begin{table}[H]
+\centering
+\begin{tabularx}{0.8\textwidth}{l X r}
+\toprule
+Name & Description & Score\\
+\midrule
+Alice & Great with formulas & 95\\
+Bob & Loves TikZ drawings & 88\\
+Charlie & Writes docs in \LaTeX & 100\\
+\bottomrule
+\end{tabularx}
+\caption{Example Table with TabularX}
+\end{table}
+
+\section{Figures}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{example-image-a}
+\caption{A placeholder image}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.45\textwidth}
+\includegraphics[width=\textwidth]{example-image-b}
+\caption{Sub A}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.45\textwidth}
+\includegraphics[width=\textwidth]{example-image-c}
+\caption{Sub B}
+\end{subfigure}
+\caption{Two subfigures}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Graphics and TikZ}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=2cm, thick,
+    start/.style={circle,draw,fill=green!30},
+    end/.style={ellipse,draw,fill=red!30},
+    process/.style={rectangle,draw,fill=blue!20}]
+\node[start] (s) {Start};
+\node[process,right=of s] (p1) {Compute};
+\node[end,right=of p1] (e) {End};
+\draw[->,>=Stealth] (s) -- (p1) -- (e);
+\end{tikzpicture}
+\caption{Simple flow diagram with TikZ}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Lists and Enumerations}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Itemize}
+\begin{itemize}
+  \item Milk
+  \item Eggs
+  \item Butter
+\end{itemize}
+
+\section{Enumerate}
+\begin{enumerate}[label=\alph*)]
+  \item First point
+  \item Second point
+  \item Third point
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Code Listings and Algorithms}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Python Example}
+\begin{lstlisting}
+import numpy as np
+
+def normalize(x):
+    return (x - np.mean(x)) / np.std(x)
+
+data = np.random.randn(100)
+print(normalize(data))
+\end{lstlisting}
+
+\section{Algorithmic Example}
+\begin{algorithm}
+\caption{Euclid's Algorithm}
+\begin{algorithmic}[1]
+\Procedure{Euclid}{$a,b$}
+\While{$b \ne 0$}
+\State $t \gets b$
+\State $b \gets a \bmod b$
+\State $a \gets t$
+\EndWhile
+\State \textbf{return} $a$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Citations and References}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Quotes, Notes, and Boxes}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{quote}
+“The limits of my language mean the limits of my world.” — Ludwig Wittgenstein
+\end{quote}
+
+\begin{tcolorbox}[colback=yellow!10!white,colframe=orange!60!black,title=Warning]
+Never forget to run \texttt{pdflatex} twice if references are missing!
+\end{tcolorbox}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Appendix and Extra Material}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\appendix
+
+\chapter{Extended Tables}
+\begin{longtable}{llr}
+\toprule
+Category & Description & Value\\
+\midrule
+A & LongTable handles multi-page tables. & 10\\
+B & It is useful for data summaries. & 20\\
+\bottomrule
+\end{longtable}
+
+\chapter{PDF Inclusion}
+\includepdf[pages=1]{example-image-a} % sample inclusion
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyle{plainnat}
+\bibliography{references}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}

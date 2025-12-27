@@ -1,0 +1,78 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\geometry{margin=1in}
+
+% Code block style
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    stringstyle=\color{red},
+    commentstyle=\color{gray}\itshape,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    showstringspaces=false
+}
+
+\title{Report}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Code Base}
+
+\subsection*{FILE: db\_manager}
+create database, connect to database, clear/remove database
+
+\subsection*{FILE: retriever}
+
+\subsubsection*{CLASS: \texttt{textDataBase and imageDataBase}}
+retrieving from the dataset loaded or created using \texttt{db\_manager}
+
+\subsubsection*{CLASS: \texttt{retriever (textDB, imageDB)}}
+\begin{itemize}
+    \item \texttt{init()} $\rightarrow$ initializes all components: database columns and model for retrieving the data
+    \item \texttt{startSearch()} $\rightarrow$ starts the connection
+    \item \texttt{searchForQuery()} $\rightarrow$ searches for a query from an image using the model provided in init
+    \item \texttt{searchForImage()} $\rightarrow$ searches for an image from a query using the model provided in init
+    \item \texttt{endSearch()} $\rightarrow$ performs the actual research on the model and closes the connection
+\end{itemize}
+
+\subsection*{FILE: app.py}
+\begin{itemize}
+    \item \texttt{HTML\_PAGE} $\rightarrow$ contains two fields, a button, and two division blocks to print content
+    \item \texttt{index()} $\rightarrow$ field to enter the query (runs \texttt{retriever.searchForImage(content of field)})
+    \item \texttt{upload\_image()} $\rightarrow$ image field to enter the image (runs \texttt{retriever.searchForQuery(uploaded image)})
+\end{itemize}
+
+\section{AI Usage}
+I used AI to understand how to use Milvus and Quart, that's it.  
+The prompts I used were like this:
+\begin{itemize}
+    \item ``generate basic Milvus text/image retriever''
+    \item ``generate basic app.py using python Quart''
+    \item ``generate basic app.py with a field using python Quart''
+    \item ``generate a basic app.py with an uploadable image using python Quart''
+    \item ``generate a basic app.py with some images on a page''
+\end{itemize}
+After all this I combined them together and organized the code.
+
+\section{Conclusion}
+I can't analyze my results with precision: the number of images to compare with is too high.  
+Furthermore, the model seems very accurate: it retrieves accurate images.  
+The queries are guessable from the image retrieval, which is a sign of good performance.  
+The results are very similar for image retrieval from query and text retriever from image.  
+
+Through this homework I learned the basics of Quart and understood the usefulness of DiskANN through real application.
+
+
+\end{document}
+
